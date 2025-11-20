@@ -25,6 +25,10 @@ faction(webway).              /* Паутина - древняя сеть пор
 faction(warp).                /* Варп - измерение хаоса и псионики */
 faction(hive_fleets).         /* Флоты-Ульи - армады тиранидов */
 
+xenos_threat(orks).
+xenos_threat(tyranids).
+xenos_threat(eldar).
+
 enemy(imperium_of_man, chaos_space_marines).    /* Империум враг Космодесанта Хаоса */
 enemy(imperium_of_man, orks).                   /* Империум враг Орков */
 enemy(eldar, necrons).                          /* Эльдар враги Некронов (древняя война) */
