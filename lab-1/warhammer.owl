@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://example.org/warhammer40k"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://example.org/warhammer40k">
+    <Prefix name="" IRI="http://example.org/warhammer40k"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+
+    <!-- Classes -->
+    <Declaration>
+        <Class IRI="#Faction"/>
+    </Declaration>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>#Faction</IRI>
+        <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral">Represents groups in Warhammer 40k universe</Literal>
+    </AnnotationAssertion>
+
+    <Declaration>
+        <Class IRI="#ImperiumFaction"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#ImperiumFaction"/>
+        <Class IRI="#Faction"/>
+    </SubClassOf>
+
+    <Declaration>
+        <Class IRI="#XenosFaction"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#XenosFaction"/>
+        <Class IRI="#Faction"/>
+    </SubClassOf>
+
+    <Declaration>
+        <Class IRI="#ChaosFaction"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#ChaosFaction"/>
+        <Class IRI="#Faction"/>
+    </SubClassOf>
+
+    <Declaration>
+        <Class IRI="#Leader"/>
+    </Declaration>
+
+    <Declaration>
+        <Class IRI="#God"/>
+    </Declaration>
+
+    <Declaration>
+        <Class IRI="#Technology"/>
+    </Declaration>
+
+    <Declaration>
+        <Class IRI="#Location"/>
+    </Declaration>
+
+    <!-- Defined Classes for Rules -->
+    <Declaration>
+        <Class IRI="#HereticFaction"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#HereticFaction"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Faction"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#worships"/>
+                <Class IRI="#God"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+
+    <Declaration>
+        <Class IRI="#TechStrongFaction"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#TechStrongFaction"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Faction"/>
+            <ObjectUnionOf>
+                <ObjectSomeValuesFrom>
+                    <ObjectProperty IRI="#usesTechnology"/>
+                    <Class IRI="#Technology"/>
+                </ObjectSomeValuesFrom>
+                <ObjectSomeValuesFrom>
+                    <ObjectProperty IRI="#controls"/>
+                    <Class IRI="#God"/>
+                </ObjectSomeValuesFrom>
+            </ObjectUnionOf>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+
+    <Declaration>
+        <Class IRI="#WarpRelatedFaction"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#WarpRelatedFaction"/>
+        <ObjectUnionOf>
+            <Class IRI="#ChaosFaction"/> <!-- Assuming ChaosDaemons is under ChaosFaction -->
+            <ObjectIntersectionOf>
+                <Class IRI="#Faction"/>
+                <ObjectSomeValuesFrom>
+                    <ObjectProperty IRI="#worships"/>
+                    <Class IRI="#God"/>
+                </ObjectSomeValuesFrom>
+            </ObjectIntersectionOf>
+        </ObjectUnionOf>
+    </EquivalentClasses>
+
+    <Declaration>
+        <Class IRI="#ImperiumPart"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#ImperiumPart"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Faction"/>
+            <ObjectUnionOf>
+                <ObjectHasValue>
+                    <ObjectProperty IRI="#belongsTo"/>
+                    <NamedIndividual IRI="#imperium_of_man"/>
+                </ObjectHasValue>
+                <ObjectHasValue>
+                    <ObjectProperty IRI="#fightsFor"/>
+                    <NamedIndividual IRI="#imperium_of_man"/>
+                </ObjectHasValue>
+            </ObjectUnionOf>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+
+    <Declaration>
+        <Class IRI="#XenosThreat"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#XenosThreat"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Faction"/>
+            <ObjectUnionOf>
+                <Class IRI="#orks"/> <!-- Treating specific factions as classes for simplicity; alternatively use individuals -->
+                <Class IRI="#tyranids"/>
+                <Class IRI="#necrons"/>
+            </ObjectUnionOf>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+
+    <!-- Object Properties -->
+    <Declaration>
+        <ObjectProperty IRI="#enemyOf"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#enemyOf"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#enemyOf"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyRange>
+    <SymmetricObjectProperty>
+        <ObjectProperty IRI="#enemyOf"/>
+    </SymmetricObjectProperty>
+
+    <Declaration>
+        <ObjectProperty IRI="#allyOf"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#allyOf"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#allyOf"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyRange>
+
+    <Declaration>
+        <ObjectProperty IRI="#hasLeader"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasLeader"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasLeader"/>
+        <Class IRI="#Leader"/>
+    </ObjectPropertyRange>
+
+    <Declaration>
+        <ObjectProperty IRI="#belongsTo"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#belongsTo"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#belongsTo"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyRange>
+
+    <Declaration>
+        <ObjectProperty IRI="#worships"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#worships"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#worships"/>
+        <Class IRI="#God"/>
+    </ObjectPropertyRange>
+
+    <Declaration>
+        <ObjectProperty IRI="#usesTechnology"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#usesTechnology"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#usesTechnology"/>
+        <Class IRI="#Technology"/>
+    </ObjectPropertyRange>
+
+    <Declaration>
+        <ObjectProperty IRI="#inhabits"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#inhabits"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#inhabits"/>
+        <Class IRI="#Location"/>
+    </ObjectPropertyRange>
+
+    <Declaration>
+        <ObjectProperty IRI="#invades"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#invades"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#invades"/>
+        <Class IRI="#Location"/>
+    </ObjectPropertyRange>
+
+    <Declaration>
+        <ObjectProperty IRI="#controls"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#controls"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#controls"/>
+        <Class IRI="#God"/>
+    </ObjectPropertyRange>
+
+    <Declaration>
+        <ObjectProperty IRI="#fightsFor"/>
+    </Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#fightsFor"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#fightsFor"/>
+        <Class IRI="#Faction"/>
+    </ObjectPropertyRange>
+
+    <!-- Individuals -->
+    <Declaration>
+        <NamedIndividual IRI="#imperium_of_man"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#ImperiumFaction"/>
+        <NamedIndividual IRI="#imperium_of_man"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#chaos_space_marines"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#ChaosFaction"/>
+        <NamedIndividual IRI="#chaos_space_marines"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#orks"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#XenosFaction"/>
+        <NamedIndividual IRI="#orks"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#eldar"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#XenosFaction"/>
+        <NamedIndividual IRI="#eldar"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#tau"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#XenosFaction"/>
+        <NamedIndividual IRI="#tau"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#necrons"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#XenosFaction"/>
+        <NamedIndividual IRI="#necrons"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#tyranids"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#XenosFaction"/>
+        <NamedIndividual IRI="#tyranids"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#dark_eldar"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#XenosFaction"/>
+        <NamedIndividual IRI="#dark_eldar"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#sisters_of_battle"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#ImperiumFaction"/>
+        <NamedIndividual IRI="#sisters_of_battle"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#space_marines"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#ImperiumFaction"/>
+        <NamedIndividual IRI="#space_marines"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#imperial_guard"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#ImperiumFaction"/>
+        <NamedIndividual IRI="#imperial_guard"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#inquisition"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#ImperiumFaction"/>
+        <NamedIndividual IRI="#inquisition"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#chaos_daemons"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#ChaosFaction"/>
+        <NamedIndividual IRI="#chaos_daemons"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#genestealer_cults"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#XenosFaction"/>
+        <NamedIndividual IRI="#genestealer_cults"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#adeptus_mechanicus"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#ImperiumFaction"/>
+        <NamedIndividual IRI="#adeptus_mechanicus"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#knights"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#ImperiumFaction"/>
+        <NamedIndividual IRI="#knights"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#harlequins"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#XenosFaction"/>
+        <NamedIndividual IRI="#harlequins"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#chaos_gods"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#God"/>
+        <NamedIndividual IRI="#chaos_gods"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#emperor"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#Leader"/>
+        <NamedIndividual IRI="#emperor"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#primarchs"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#Leader"/>
+        <NamedIndividual IRI="#primarchs"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#craftworlds"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#Location"/>
+        <NamedIndividual IRI="#craftworlds"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#webway"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#Location"/>
+        <NamedIndividual IRI="#webway"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#warp"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#Location"/>
+        <NamedIndividual IRI="#warp"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#hive_fleets"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#Faction"/> <!-- Or adjust as needed -->
+        <NamedIndividual IRI="#hive_fleets"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#abaddon"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#Leader"/>
+        <NamedIndividual IRI="#abaddon"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#advanced_ai"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#Technology"/>
+        <NamedIndividual IRI="#advanced_ai"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#star_gods"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#God"/>
+        <NamedIndividual IRI="#star_gods"/>
+    </ClassAssertion>
+
+    <Declaration>
+        <NamedIndividual IRI="#planets"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="#Location"/>
+        <NamedIndividual IRI="#planets"/>
+    </ClassAssertion>
+
+    <!-- Assertions for Properties -->
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#enemyOf"/>
+        <NamedIndividual IRI="#imperium_of_man"/>
+        <NamedIndividual IRI="#chaos_space_marines"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#enemyOf"/>
+        <NamedIndividual IRI="#imperium_of_man"/>
+        <NamedIndividual IRI="#orks"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#enemyOf"/>
+        <NamedIndividual IRI="#eldar"/>
+        <NamedIndividual IRI="#necrons"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#allyOf"/>
+        <NamedIndividual IRI="#eldar"/>
+        <NamedIndividual IRI="#harlequins"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasLeader"/>
+        <NamedIndividual IRI="#imperium_of_man"/>
+        <NamedIndividual IRI="#emperor"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasLeader"/>
+        <NamedIndividual IRI="#chaos_space_marines"/>
+        <NamedIndividual IRI="#abaddon"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#belongsTo"/>
+        <NamedIndividual IRI="#space_marines"/>
+        <NamedIndividual IRI="#imperium_of_man"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#belongsTo"/>
+        <NamedIndividual IRI="#sisters_of_battle"/>
+        <NamedIndividual IRI="#imperium_of_man"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#worships"/>
+        <NamedIndividual IRI="#chaos_space_marines"/>
+        <NamedIndividual IRI="#chaos_gods"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#usesTechnology"/>
+        <NamedIndividual IRI="#tau"/>
+        <NamedIndividual IRI="#advanced_ai"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#inhabits"/>
+        <NamedIndividual IRI="#eldar"/>
+        <NamedIndividual IRI="#craftworlds"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#invades"/>
+        <NamedIndividual IRI="#tyranids"/>
+        <NamedIndividual IRI="#planets"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#controls"/>
+        <NamedIndividual IRI="#necrons"/>
+        <NamedIndividual IRI="#star_gods"/>
+    </ObjectPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#fightsFor"/>
+        <NamedIndividual IRI="#imperial_guard"/>
+        <NamedIndividual IRI="#imperium_of_man"/>
+    </ObjectPropertyAssertion>
+
+    <!-- Add more individuals and assertions as needed from the 20+ facts -->
+
+    <!-- Disjoint Classes Example -->
+    <DisjointClasses>
+        <Class IRI="#XenosFaction"/>
+        <Class IRI="#ImperiumFaction"/>
+    </DisjointClasses>
+
+</Ontology>
